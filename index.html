@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 ফ্রি ফায়ার টুর্নামেন্ট নিবন্ধন 🔥</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #e50914; /* Red - Free Fire theme accent */
+            --secondary-color: #6c757d; /* Grey - for back buttons/secondary actions */
+            --youtube-color: #ff0000;
+            --whatsapp-color: #25D366;
+            --dark-bg: #1a1a2e; /* Deep purple/blue dark background */
+            --light-bg: #282a36; /* Slightly lighter dark for contrast */
+            --glass-bg: rgba(255, 255, 255, 0.1); /* Semi-transparent white */
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #f8f8f2; /* Off-white for readability */
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --input-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+            --focus-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            --border-radius-lg: 20px;
+            --border-radius-md: 12px;
+            --glow-effect: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #0f0f1d 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden; /* Prevent horizontal scroll due to shake animation */
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            max-width: 1200px;
+            height: auto; /* Changed to auto to accommodate slider */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('') no-repeat center center; /* Placeholder banner image. The provided link https://ibb.co.com/23QhNBzH was not a direct image URL. */
+            background-size: cover;
+            background-blend-mode: overlay;
+            border-bottom-left-radius: var(--border-radius-lg);
+            border-bottom-right-radius: var(--border-radius-lg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            padding: 20px;
+            margin-bottom: 30px;
+            z-index: 10;
+        }
+
+        .header-top-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+
+        /* New header title box style */
+        .header-title-box {
+            background: rgba(0, 0, 0, 0.6); /* Slightly darker, more opaque background for text */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius-md);
+            padding: 20px 30px;
+            margin-bottom: 25px; /* Space between title box and slider */
+            max-width: 600px; /* Smaller width for the text box */
+            width: 90%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), /* Outer glow */
+                        inset 0 0 10px rgba(255, 255, 255, 0.1); /* Inner glow/shadow */
+        }
+
+        .header-title-box h1 {
+            font-size: 3em;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+            letter-spacing: 1px;
+        }
+
+        .header-title-box p {
+            font-size: 1.2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            margin-bottom: 0; /* No margin below if no countdown inside */
+            font-weight: 300;
+        }
+
+
+        /* Countdown Timer */
+        .countdown-timer {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.9);
+            margin-top: 25px; /* Space above countdown timer */
+            padding: 12px 25px;
+            border-radius: var(--border-radius-md);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            letter-spacing: 1.5px;
+        }
+
+        /* Slider Styles */
+        .slider-container {
+            position: relative;
+            width: 90%;
+            max-width: 900px; /* Max width for slider */
+            margin-top: 20px; /* Space from header content */
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--card-shadow);
+            aspect-ratio: 16/7; /* Maintain aspect ratio */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Added subtle border */
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border-radius: var(--border-radius-md);
+        }
+
+        /* Removed prev-slide, next-slide button styles */
+
+        .dot-indicators {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .dot.active, .dot:hover {
+            background-color: white;
+        }
+
+        /* Main Content */
+        main {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--text-color);
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            display: inline-block;
+            width: auto;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Form Section */
+        #registration h2 {
+            color: var(--primary-color);
+        }
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-step {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-step.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-step h3 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Input Group with Icons */
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-group .icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            pointer-events: none;
+            opacity: 0.8;
+            font-size: 1.1em;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="tel"],
+        .input-group input[type="email"],
+        .input-group input[type="file"] {
+            width: 100%;
+            padding: 15px 15px 15px 60px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-color);
+            border-radius: var(--border-radius-md);
+            font-size: 1em;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--input-shadow);
+        }
+
+        .input-group input[type="file"] {
+            padding-left: 15px;
+            line-height: normal;
+            height: 48px;
+        }
+
+        .file-upload-label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: var(--focus-shadow), 0 0 10px var(--primary-color);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Character Counter */
+        .char-count {
+            display: block;
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: right;
+            margin-top: 5px;
+            padding-right: 5px;
+            transition: color 0.3s ease;
+        }
+
+        /* Invalid field shake animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        .input-group.invalid input,
+        .social-channel-group.invalid input[type="checkbox"] + label {
+            border-color: var(--primary-color) !important;
+            box-shadow: 0 0 10px var(--primary-color) !important;
+            animation: shake 0.5s;
+        }
+        .social-channel-group.invalid {
+            border: 1px solid var(--primary-color) !important;
+            box-shadow: 0 0 10px var(--primary-color) !important;
+            animation: shake 0.5s;
+        }
+
+        /* Player Grid */
+        .players-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .players-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .players-grid .full-width {
+                grid-column: span 2;
+            }
+        }
+
+        /* Social Channel Group */
+        .social-channel-group {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-channel-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .social-channel-group label {
+            flex-grow: 1;
+            color: var(--text-color);
+            font-size: 1.05em;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .primary-btn, .secondary-btn, .social-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-size: 1.15em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            color: var(--text-color);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            font-weight: bold;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, var(--primary-color) 0%, #ff4d4d 100%);
+            margin-top: 10px;
+        }
+
+        .primary-btn:hover {
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.7);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .secondary-btn {
+            background: linear-gradient(45deg, var(--secondary-color) 0%, #9aa1a7 100%);
+            margin-top: 10px;
+        }
+
+        .secondary-btn:hover {
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.7);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            background: linear-gradient(90deg, #e50914 0%, #ff5e00 50%, #e50914 100%);
+            background-size: 200% auto;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.6);
+        }
+
+        .submit-btn:hover {
+            background-position: right center;
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.8);
+        }
+
+        .social-btn {
+            flex-basis: auto;
+            min-width: 180px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .youtube-btn {
+            background: linear-gradient(45deg, var(--youtube-color) 0%, #ff4d4d 100%);
+        }
+
+        .youtube-btn:hover {
+            box-shadow: var(--glow-effect), 0 0 20px var(--youtube-color);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, var(--whatsapp-color) 0%, #2bd53d 100%);
+        }
+
+        .whatsapp-btn:hover {
+            box-shadow: var(--glow-effect), 0 0 20px var(--whatsapp-color);
+        }
+
+        /* Prize Pool Section */
+        #prize-pool h2 {
+            color: gold;
+        }
+
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .prize-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .prize-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .prize-card:hover::before {
+            width: 200%;
+            height: 200%;
+            opacity: 1;
+        }
+
+        .prize-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: var(--card-shadow), 0 0 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .prize-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .prize-card p {
+            font-size: 1.2em;
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        /* Rules, Sponsors, FAQ Sections */
+        #rules-regulations ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+
+        #rules-regulations li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: var(--text-color);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        #rules-regulations li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-size: 1.5em;
+            position: absolute;
+            left: 0;
+            top: -2px;
+            font-weight: bold;
+        }
+
+        .sponsors-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .sponsors-grid img {
+            max-width: 180px;
+            height: auto;
+            border-radius: var(--border-radius-md);
+            opacity: 0.7;
+            transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sponsors-grid img:hover {
+            transform: scale(1.08);
+            opacity: 1;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .faq-item {
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 18px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-item details {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-md);
+            padding: 15px 20px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item details:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-item summary {
+            font-size: 1.25em;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            padding: 5px 0;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::before {
+            content: '\25B6';
+            margin-right: 15px;
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+            color: var(--text-color);
+        }
+
+        .faq-item details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-item summary:hover {
+            color: var(--text-color);
+        }
+
+        .faq-item p {
+            margin-top: 15px;
+            padding-left: 20px;
+            line-height: 1.6;
+            color: var(--text-color);
+            font-size: 1.05em;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95em;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--border-radius-lg);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: var(--text-color);
+        }
+
+        /* Floating Action Button (FAB) */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        .fab-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            font-size: 1.8em;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .fab-button:hover {
+            background: linear-gradient(45deg, #0056b3, #007bff);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+                border-bottom-left-radius: var(--border-radius-md);
+                border-bottom-right-radius: var(--border-radius-md);
+            }
+            .header-title-box {
+                padding: 15px 20px;
+                max-width: 90%;
+            }
+            .header-title-box h1 {
+                font-size: 2.5em;
+            }
+            .header-title-box p {
+                font-size: 1.1em;
+            }
+            .countdown-timer {
+                font-size: 1.8em;
+                padding: 10px 20px;
+            }
+            .slider-container {
+                width: 95%;
+                max-width: 100%;
+                aspect-ratio: 16/9;
+            }
+            .dot {
+                height: 10px;
+                width: 10px;
+            }
+            .glass-card {
+                padding: 25px;
+                border-radius: var(--border-radius-md);
+            }
+            .glass-card h2 {
+                font-size: 2em;
+                margin-bottom: 20px;
+                max-width: 90%;
+            }
+            .form-step h3 {
+                font-size: 1.6em;
+            }
+            .input-group input {
+                padding: 14px 14px 14px 55px;
+                font-size: 0.98em;
+            }
+            .input-group .icon {
+                left: 15px;
+                font-size: 1em;
+            }
+            .primary-btn, .secondary-btn, .social-btn {
+                font-size: 1.05em;
+                padding: 12px 22px;
+            }
+            .social-channel-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 15px;
+            }
+            .social-channel-group label {
+                order: -1;
+            }
+            .prizes-grid, .sponsors-grid {
+                grid-template-columns: 1fr;
+            }
+            .sponsors-grid img {
+                max-width: 90%;
+            }
+            #rules-regulations li, .faq-item p {
+                font-size: 1em;
+            }
+            .faq-item summary {
+                font-size: 1.15em;
+            }
+            .form-step button {
+                width: 100%;
+                margin-top: 15px;
+            }
+            .form-step:last-child .prev-step-btn {
+                margin-bottom: 15px;
+            }
+            .fab-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            .fab-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 15px;
+            }
+            .header-title-box h1 {
+                font-size: 2em;
+            }
+            .header-title-box p {
+                font-size: 0.9em;
+            }
+            .countdown-timer {
+                font-size: 1.4em;
+                padding: 8px 15px;
+            }
+            .slider-container {
+                width: 100%;
+                border-radius: var(--border-radius-md);
+            }
+            .glass-card {
+                padding: 18px;
+            }
+            .glass-card h2 {
+                font-size: 1.6em;
+            }
+            .form-step h3 {
+                font-size: 1.4em;
+            }
+            .input-group input {
+                padding: 12px 12px 12px 48px;
+                font-size: 0.9em;
+            }
+            .input-group .icon {
+                left: 12px;
+                font-size: 0.9em;
+            }
+            .primary-btn, .secondary-btn, .social-btn {
+                font-size: 0.95em;
+                padding: 10px 18px;
+            }
+            .submit-btn {
+                font-size: 1.05em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top-content">
+            <!-- New header title box -->
+            <div class="header-title-box">
+                <h1>🔥 ফ্রি ফায়ার টুর্নামেন্ট 🔥</h1>
+                <p>আপনার স্কোয়াড নিবন্ধন করুন এবং নিবন্ধন সম্পূর্ণ করতে চ্যানেলগুলি অনুসরণ করুন</p>
+            </div>
+
+            <!-- Slider Banner Start -->
+            <div class="slider-container">
+                <div class="slides">
+                    <img src="https://i.postimg.cc/1tpsYS6y/Generated-Image-August-24-2025-8-08-AM.jpg" alt="Free Fire Tournament Banner 1">
+                    <img src="https://i.postimg.cc/1tpsYS6y/Generated-Image-August-24-2025-8-08-AM.jpg">
+                    <img src="https://i.postimg.cc/2ysMZc23/IMG-20250919-WA0037.jpg" alt="Free Fire Tournament Banner 3">
+                </div>
+                <!-- Removed prev-slide and next-slide buttons -->
+                <div class="dot-indicators">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                </div>
+            </div>
+            <!-- Slider Banner End -->
+
+            <div id="countdown" class="countdown-timer"></div>
+        </div>
+    </header>
+
+    <main>
+        <section id="registration" class="glass-card">
+            <h2>টুর্নামেন্ট নিবন্ধন</h2>
+            <form id="registrationForm" class="registration-form">
+                <!-- Step 1: Squad & Player Names -->
+                <div class="form-step active" data-step="1">
+                    <h3>স্কোয়াড এবং খেলোয়াড়ের তথ্য</h3>
+                    <div class="input-group">
+                        <i class="fas fa-users icon"></i>
+                        <input type="text" id="squadName" name="squadName" placeholder="স্কোয়াডের নাম (সর্বোচ্চ ২০ অক্ষর)" required maxlength="20">
+                        <span id="squadNameCharCount" class="char-count">০/২০</span>
+                    </div>
+                    <div class="players-grid">
+                        <div class="input-group">
+                            <i class="fas fa-user icon"></i>
+                            <input type="text" id="player1Name" name="player1Name" placeholder="খেলোয়াড় ১ এর নাম" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-user icon"></i>
+                            <input type="text" id="player2Name" name="player2Name" placeholder="খেলোয়াড় ২ এর নাম" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-user icon"></i>
+                            <input type="text" id="player3Name" name="player3Name" placeholder="খেলোয়াড় ৩ এর নাম" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-user icon"></i>
+                            <input type="text" id="player4Name" name="player4Name" placeholder="খেলোয়াড় ৪ এর নাম" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <i class="fas fa-user-tie icon"></i>
+                            <input type="text" id="player5Name" name="player5Name" placeholder="খেলোয়াড় ৫ এর নাম (অধিনায়ক)" required>
+                        </div>
+                    </div>
+                    <button type="button" class="next-step-btn primary-btn">পরবর্তী ধাপ <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 2: Contact Info -->
+                <div class="form-step" data-step="2">
+                    <h3>যোগাযোগের তথ্য</h3>
+                    <div class="input-group">
+                        <i class="fas fa-phone icon"></i>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="ফোন নম্বর (যেমন: ৯৮৭৬৫৪৩২১০)" required pattern="[0-9]{10,15}">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope icon"></i>
+                        <input type="email" id="email" name="email" placeholder="ইমেল ঠিকানা" required>
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <button type="button" class="prev-step-btn secondary-btn"><i class="fas fa-arrow-left"></i> পিছনে</button>
+                        <button type="button" class="next-step-btn primary-btn">পরবর্তী ধাপ <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Social Channels & Submit -->
+                <div class="form-step" data-step="3">
+                    <h3>সোশ্যাল চ্যানেল এবং প্রমাণ</h3>
+                    <div class="social-channel-group">
+                        <input type="checkbox" id="youtubeCheck" name="youtubeCheck" required>
+                        <label for="youtubeCheck">আমাদের ইউটিউব চ্যানেলে সাবস্ক্রাইব করুন</label>
+                        <a href="https://www.youtube.com/your-channel-link" target="_blank" class="social-btn youtube-btn"><i class="fab fa-youtube"></i> ইউটিউব অনুসরণ করুন</a>
+                        <label for="youtubeScreenshot" class="file-upload-label">সাবস্ক্রিপশন স্ক্রিনশট আপলোড করুন:</label>
+                        <input type="file" id="youtubeScreenshot" name="youtubeScreenshot" accept="image/*" required>
+                    </div>
+                    <div class="social-channel-group">
+                        <input type="checkbox" id="whatsappCheck" name="whatsappCheck" required>
+                        <label for="whatsappCheck">আমাদের হোয়াটসঅ্যাপ গ্রুপে যোগ দিন</label>
+                        <a href="https://chat.whatsapp.com/your-group-link" target="_blank" class="social-btn whatsapp-btn"><i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে যোগ দিন</a>
+                        <label for="whatsappScreenshot" class="file-upload-label">যোগদানের স্ক্রিনশট আপলোড করুন:</label>
+                        <input type="file" id="whatsappScreenshot" name="whatsappScreenshot" accept="image/*" required>
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <button type="button" class="prev-step-btn secondary-btn"><i class="fas fa-arrow-left"></i> পিছনে</button>
+                        <button type="submit" class="submit-btn primary-btn">স্কোয়াড নিবন্ধন করুন <i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section id="prize-pool" class="glass-card">
+            <h2>🏆 পুরস্কারের তালিকা</h2>
+            <div class="prizes-grid">
+                <div class="prize-card">
+                    <h3>১ম স্থান</h3>
+                    <p>₹ ১০,০০০ নগদ + এক্সক্লুসিভ ইন-গেম স্কিনস + টিমের পণ্য</p>
+                </div>
+                <div class="prize-card">
+                    <h3>২য় স্থান</h3>
+                    <p>₹ ৫,০০০ নগদ + প্রিমিয়াম ব্যাটেল পাস + কাস্টম ইমোটস</p>
+                </div>
+                <div class="prize-card">
+                    <h3>৩য় স্থান</h3>
+                    <p>₹ ২,০০০ নগদ + এলিট পাস + ডায়মন্ড ভাউচার</p>
+                </div>
+                <div class="prize-card">
+                    <h3>সেরা খেলোয়াড় (MVP)</h3>
+                    <p>₹ ১,০০০ নগদ + বিশেষ ক্রেট এবং ক্যারেক্টার আনলক</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="rules-regulations" class="glass-card">
+            <h2>📜 নিয়মাবলী</h2>
+            <ul>
+                <li>সকল খেলোয়াড়কে অংশগ্রহণের জন্য ১৬ বছর বা তার বেশি বয়সী হতে হবে।</li>
+                <li>প্রতিটি স্কোয়াডে ঠিক ৫ জন খেলোয়াড় থাকতে হবে (১ জন মনোনীত অধিনায়ক)।</li>
+                <li>যেকোনো ধরনের প্রতারণা, হ্যাকিং বা গ্লিচ ব্যবহার করলে পুরো স্কোয়াড তাৎক্ষণিকভাবে অযোগ্য বলে বিবেচিত হবে।</li>
+                <li>হয়রানি, বিষাক্ত আচরণ বা অখেলোয়াড়সুলভ আচরণ কঠোরভাবে নিষিদ্ধ।</li>
+                <li>টুর্নামেন্ট আয়োজক এবং রেফারির সকল সিদ্ধান্ত চূড়ান্ত এবং বাধ্যতামূলক।</li>
+                <li>খেলোয়াড়দের অবশ্যই স্থিতিশীল ইন্টারনেট সংযোগ নিশ্চিত করতে হবে; খেলোয়াড়ের দিকের প্রযুক্তিগত সমস্যার জন্য পুনরায় ম্যাচ দেওয়া হবে না।</li>
+                <li>ইউটিউব সাবস্ক্রিপশন এবং হোয়াটসঅ্যাপ গ্রুপে যোগদানের স্ক্রিনশট নিবন্ধন সম্পূর্ণ করার জন্য বাধ্যতামূলক।</li>
+                <li>টুর্নামেন্টের বিন্যাস এবং সময়সূচী অফিসিয়াল হোয়াটসঅ্যাপ গ্রুপের মাধ্যমে জানানো হবে।</li>
+            </ul>
+        </section>
+
+        <section id="sponsors" class="glass-card">
+            <h2>🤝 আমাদের সম্মানিত স্পনসরগণ</h2>
+            <div class="sponsors-grid">
+                <img src="https://via.placeholder.com/180x90/282a36/f8f8f2?text=Gaming+Gear+Pro" alt="স্পনসর গেমিং গিয়ার প্রো">
+                <img src="https://via.placeholder.com/180x90/282a36/f8f8f2?text=Stream+Labs" alt="স্পনসর স্ট্রিম ল্যাবস">
+                <img src="https://via.placeholder.com/180x90/282a36/f8f8f2?text=Energy+Drinks+X" alt="স্পনসর এনার্জি ড্রিংকস এক্স">
+                <img src="https://via.placeholder.com/180x90/282a36/f8f8f2?text=Elite+Hosting" alt="স্পনসর এলিট হোস্টিং">
+            </div>
+        </section>
+
+        <section id="faq" class="glass-card">
+            <h2>❓ প্রায়শই জিজ্ঞাসিত প্রশ্নাবলী</h2>
+            <div class="faq-item">
+                <details>
+                    <summary>আমি কিভাবে টুর্নামেন্টের জন্য আমার স্কোয়াড নিবন্ধন করব?</summary>
+                    <p>আপনি উপরের অনলাইন নিবন্ধন ফর্মটি পূরণ করে আপনার স্কোয়াড নিবন্ধন করতে পারেন। সকল খেলোয়াড়ের জন্য সঠিক বিবরণ প্রদান নিশ্চিত করুন, যার মধ্যে অধিনায়কও রয়েছে এবং নির্দেশ অনুযায়ী আমাদের সোশ্যাল চ্যানেলগুলি অনুসরণ করুন।</p>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>অংশগ্রহণের জন্য ন্যূনতম বয়স কত?</summary>
+                    <p>সকল অংশগ্রহণকারীকে নিবন্ধন সময়সীমার মধ্যে কমপক্ষে ১৬ বছর বয়সী হতে হবে। টুর্নামেন্টের সময় বয়স যাচাইয়ের প্রয়োজন হতে পারে।</p>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>টুর্নামেন্টের ম্যাচগুলো কখন নির্ধারণ করা হবে?</summary>
+                    <p>টুর্নামেন্টটি ১ অক্টোবর, ২০২৫, রাত ৮টায় (UTC) শুরু হওয়ার কথা রয়েছে। বিস্তারিত ম্যাচের সময়সূচী এবং ব্র্যাকেট টুর্নামেন্ট শুরু হওয়ার কয়েক দিন আগে অফিসিয়াল হোয়াটসঅ্যাপ গ্রুপে প্রকাশ করা হবে।</p>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>ম্যাচের সময় আমার ইন্টারনেট সংযোগ বিচ্ছিন্ন হলে কী হবে?</summary>
+                    <p>খেলোয়াড়রা তাদের নিজস্ব ইন্টারনেট সংযোগের জন্য দায়ী। সংযোগ বিচ্ছিন্ন হওয়ার ক্ষেত্রে, ম্যাচ সাধারণত চলতে থাকবে এবং প্রভাবিত খেলোয়াড় সম্ভব হলে পুনরায় যোগ দিতে পারবে। ব্যক্তিগত সংযোগ বিচ্ছিন্নতার জন্য পুনরায় ম্যাচ দেওয়া হবে না।</p>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>নিবন্ধনের পর কি আমি আমার স্কোয়াডের সদস্যদের পরিবর্তন করতে পারব?</summary>
+                    <p>নিবন্ধনের সময়সীমার পর সাধারণত স্কোয়াডের সদস্য পরিবর্তন করার অনুমতি নেই। ব্যতিক্রমী পরিস্থিতিতে, আয়োজকদের কাছে একটি অনুরোধ করা যেতে পারে, তবে এটি অনুমোদিত হওয়ার নিশ্চয়তা নেই।</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; ২০২৫ ফ্রি ফায়ার টুর্নামেন্ট | আয়োজক: উইনিং ট্যুর</p>
+        <p>আপনার Google Sheet এ ডেটা দেখুন (<a href="https://docs.google.com/spreadsheets/d/আপনার_স্প্রেডশীট_আইডি_এখানে/edit" target="_blank">Google Sheet</a>)</p>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab-button" id="contactAdminFab" title="অ্যাডমিনের সাথে যোগাযোগ করুন">
+            <i class="fas fa-comments"></i>
+        </button>
+    </div>
+
+    <script>
+        const APPS_SCRIPT_WEB_APP_URL = 'আপনার_ডিপ্লয়_করা_ওয়েব_অ্যাপ_URL_এখানে'; // আপনার Apps Script ওয়েব অ্যাপের URL
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const registrationForm = document.getElementById('registrationForm');
+            const countdownElement = document.getElementById('countdown');
+            const squadNameInput = document.getElementById('squadName');
+            const squadNameCharCount = document.getElementById('squadNameCharCount');
+            const formSteps = document.querySelectorAll('.form-step');
+            const nextButtons = document.querySelectorAll('.next-step-btn');
+            const prevButtons = document.querySelectorAll('.prev-step-btn');
+            const contactAdminFab = document.getElementById('contactAdminFab');
+
+
+            let currentStep = 0;
+            let isMobile = window.innerWidth <= 768;
+
+            // --- Slider Logic ---
+            const slidesContainer = document.querySelector('.slides');
+            const slides = document.querySelectorAll('.slides img');
+            // Removed prevButton and nextButton as they are removed from HTML
+            const dotsContainer = document.querySelector('.dot-indicators');
+            const dots = document.querySelectorAll('.dot');
+            let slideIndex = 0;
+            let slideInterval;
+            const SLIDE_INTERVAL_TIME = 5000; // 5 seconds
+
+            function showSlides() {
+                slidesContainer.style.transform = `translateX(${-slideIndex * 100}%)`;
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[slideIndex].classList.add('active');
+            }
+
+            function plusSlides(n) {
+                slideIndex += n;
+                if (slideIndex >= slides.length) slideIndex = 0;
+                if (slideIndex < 0) slideIndex = slides.length - 1;
+                showSlides();
+                resetSlideInterval();
+            }
+
+            function currentSlide(n) {
+                slideIndex = n;
+                showSlides();
+                resetSlideInterval();
+            }
+
+            function resetSlideInterval() {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(() => {
+                    plusSlides(1); // Auto-advance
+                }, SLIDE_INTERVAL_TIME);
+            }
+
+            // Removed event listeners for prevButton and nextButton
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => currentSlide(index));
+            });
+
+            showSlides(); // Initial display
+            resetSlideInterval(); // Start automatic slideshow
+
+
+            // --- Utility Functions ---
+            const showStep = (step) => {
+                formSteps.forEach((s, index) => {
+                    s.classList.remove('active');
+                    if (index === step) {
+                        s.classList.add('active');
+                    }
+                });
+                currentStep = step;
+                updateButtonsVisibility();
+            };
+
+            const updateButtonsVisibility = () => {
+                if (!isMobile) {
+                    formSteps.forEach(step => {
+                        step.querySelectorAll('.next-step-btn, .prev-step-btn').forEach(btn => btn.style.display = 'none');
+                        const submitBtn = step.querySelector('.submit-btn');
+                        if (submitBtn) submitBtn.style.display = 'inline-flex';
+                    });
+                    return;
+                }
+
+                formSteps.forEach((stepDiv, index) => {
+                    const nextBtn = stepDiv.querySelector('.next-step-btn');
+                    const prevBtn = stepDiv.querySelector('.prev-step-btn');
+                    const submitBtn = stepDiv.querySelector('.submit-btn');
+
+                    if (index === currentStep) {
+                        if (prevBtn) prevBtn.style.display = (index === 0) ? 'none' : 'inline-flex';
+                        if (nextBtn) nextBtn.style.display = (index === formSteps.length - 1) ? 'none' : 'inline-flex';
+                        if (submitBtn) submitBtn.style.display = (index === formSteps.length - 1) ? 'inline-flex' : 'none';
+                    } else {
+                        if (nextBtn) nextBtn.style.display = 'none';
+                        if (prevBtn) prevBtn.style.display = 'none';
+                        if (submitBtn) submitBtn.style.display = 'none';
+                    }
+                });
+            };
+
+            const validateStep = (stepIndex) => {
+                const currentStepDiv = formSteps[stepIndex];
+                let isValid = true;
+                const requiredInputs = currentStepDiv.querySelectorAll('[required]');
+                const errorMessages = [];
+
+                requiredInputs.forEach(input => {
+                    const inputGroup = input.closest('.input-group') || input.closest('.social-channel-group');
+                    if (inputGroup) {
+                        inputGroup.classList.remove('invalid');
+                    }
+
+                    if (input.type === 'checkbox') {
+                        if (!input.checked) {
+                            isValid = false;
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                            errorMessages.push(`অনুগ্রহ করে '${input.labels[0].textContent}' চেক করুন`);
+                        }
+                    } else if (input.type === 'file') {
+                        if (input.files.length === 0) {
+                            isValid = false;
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                            errorMessages.push(`'${input.previousElementSibling.textContent.replace(':', '')}' এর জন্য একটি স্ক্রিনশট আপলোড করুন`);
+                        }
+                    } else {
+                        if (!input.value.trim()) {
+                            isValid = false;
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                            errorMessages.push(`'${input.placeholder || input.name}' এর প্রয়োজন`);
+                        } else if (input.type === 'tel' && !input.checkValidity()) {
+                            isValid = false;
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                            errorMessages.push(`'${input.placeholder || input.name}' অবৈধ`);
+                        } else if (input.type === 'email' && !input.checkValidity()) {
+                            isValid = false;
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                            errorMessages.push(`'${input.placeholder || input.name}' অবৈধ`);
+                        }
+                    }
+                });
+
+                if (!isValid && errorMessages.length > 0) {
+                    alert('অনুগ্রহ করে নিম্নলিখিত সমস্যাগুলি সংশোধন করুন:\n' + errorMessages.join('\n'));
+                }
+                return isValid;
+            };
+
+            const setupFormDisplay = () => {
+                if (isMobile) {
+                    showStep(0);
+                } else {
+                    formSteps.forEach(step => {
+                        step.classList.add('active');
+                        step.style.display = 'flex';
+                    });
+                }
+                updateButtonsVisibility();
+            };
+
+            window.addEventListener('resize', () => {
+                const wasMobile = isMobile;
+                isMobile = window.innerWidth <= 768;
+                if (wasMobile !== isMobile) {
+                    setupFormDisplay();
+                }
+            });
+
+            // --- Countdown Timer ---
+            const tournamentDate = new Date("2025-10-01T20:00:00Z").getTime();
+
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = tournamentDate - now;
+
+                if (distance < 0) {
+                    countdownElement.innerHTML = "টুর্নামেন্ট শুরু হয়েছে!";
+                    countdownElement.style.background = 'linear-gradient(45deg, #28a745, #218838)';
+                    countdownElement.style.boxShadow = '0 0 15px rgba(40, 167, 69, 0.7)';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            };
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            // --- Character Counter for Squad Name ---
+            squadNameInput.addEventListener('input', () => {
+                const currentLength = squadNameInput.value.length;
+                const maxLength = squadNameInput.maxLength;
+                squadNameCharCount.textContent = `${currentLength}/${maxLength}`;
+                if (currentLength >= maxLength) {
+                    squadNameCharCount.style.color = 'var(--primary-color)';
+                } else {
+                    squadNameCharCount.style.color = 'rgba(255, 255, 255, 0.7)';
+                }
+            });
+            squadNameInput.dispatchEvent(new Event('input'));
+
+            // --- Form Navigation (Next/Back) ---
+            nextButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (validateStep(currentStep)) {
+                        if (currentStep < formSteps.length - 1) {
+                            showStep(currentStep + 1);
+                        }
+                    }
+                });
+            });
+
+            prevButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (currentStep > 0) {
+                        showStep(currentStep - 1);
+                    }
+                });
+            });
+
+            // --- Form Submission Logic (Google Apps Script) ---
+            registrationForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                let allValid = true;
+                if (isMobile) {
+                    allValid = validateStep(formSteps.length - 1);
+                } else {
+                    formSteps.forEach((_, index) => {
+                        if (!validateStep(index)) {
+                            allValid = false;
+                        }
+                    });
+                }
+
+                if (!allValid) {
+                    return;
+                }
+
+                alert("আপনার নিবন্ধন প্রক্রিয়া চলছে, অনুগ্রহ করে অপেক্ষা করুন...");
+
+                const formDataToSend = new FormData();
+
+                formDataToSend.append('squadName', document.getElementById('squadName').value);
+                formDataToSend.append('player1Name', document.getElementById('player1Name').value);
+                formDataToSend.append('player2Name', document.getElementById('player2Name').value);
+                formDataToSend.append('player3Name', document.getElementById('player3Name').value);
+                formDataToSend.append('player4Name', document.getElementById('player4Name').value);
+                formDataToSend.append('player5Name', document.getElementById('player5Name').value);
+                formDataToSend.append('phoneNumber', document.getElementById('phoneNumber').value);
+                formDataToSend.append('email', document.getElementById('email').value);
+                formDataToSend.append('youtubeCheck', document.getElementById('youtubeCheck').checked);
+                formDataToSend.append('whatsappCheck', document.getElementById('whatsappCheck').checked);
+
+                const youtubeScreenshotFile = document.getElementById('youtubeScreenshot').files[0];
+                if (youtubeScreenshotFile) {
+                    formDataToSend.append('youtubeScreenshot', youtubeScreenshotFile, 'youtube_screenshot.png');
+                }
+                const whatsappScreenshotFile = document.getElementById('whatsappScreenshot').files[0];
+                if (whatsappScreenshotFile) {
+                    formDataToSend.append('whatsappScreenshot', whatsappScreenshotFile, 'whatsapp_screenshot.png');
+                }
+
+                try {
+                    const response = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+                        method: 'POST',
+                        body: formDataToSend
+                    });
+
+                    const result = await response.json();
+
+                    if (result.status === 'success') {
+                        alert(`🎉 নিবন্ধন সফল হয়েছে! 🎉\n\nস্কোয়াডের নাম: ${result.squadName}\nখেলোয়াড়গণ: ${result.players.join(', ')}\n\nটুর্নামেন্টের জন্য শুভকামনা!`);
+
+                        confetti({
+                            particleCount: 150,
+                            spread: 90,
+                            origin: { y: 0.6 },
+                            colors: ['#e50914', '#ff5e00', '#f8f8f2']
+                        });
+
+                        registrationForm.reset();
+                        squadNameInput.dispatchEvent(new Event('input'));
+                        if (isMobile) {
+                            showStep(0);
+                        }
+                        registrationForm.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+                    } else {
+                        console.error('Registration API Error:', result.message);
+                        alert(`নিবন্ধন ব্যর্থ হয়েছে: ${result.message || 'একটি অজানা ত্রুটি ঘটেছে।'}`);
+                    }
+
+                } catch (error) {
+                    console.error("নিবন্ধন প্রক্রিয়া সম্পন্ন করতে ব্যর্থ হয়েছে:", error);
+                    alert("নেটওয়ার্ক ত্রুটি বা সার্ভার সংযোগে সমস্যা। অনুগ্রহ করে আবার চেষ্টা করুন।");
+                }
+            });
+
+            setupFormDisplay();
+
+            // Input field validation for shake effect on blur
+            registrationForm.querySelectorAll('input[required]').forEach(input => {
+                input.addEventListener('blur', () => {
+                    const inputGroup = input.closest('.input-group') || input.closest('.social-channel-group');
+                    if (input.type === 'checkbox') {
+                         if (!input.checked) {
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                        } else {
+                            if (inputGroup) inputGroup.classList.remove('invalid');
+                        }
+                    } else if (input.type === 'file') {
+                        if (input.files.length === 0) {
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                        } else {
+                            if (inputGroup) inputGroup.classList.remove('invalid');
+                        }
+                    }
+                    else {
+                        if (!input.value.trim() || !input.checkValidity()) {
+                            if (inputGroup) inputGroup.classList.add('invalid');
+                        } else {
+                            if (inputGroup) inputGroup.classList.remove('invalid');
+                        }
+                    }
+                });
+                input.addEventListener('input', () => {
+                    const inputGroup = input.closest('.input-group') || input.closest('.social-channel-group');
+                    if (inputGroup && (input.value.trim() || input.checked || (input.type === 'file' && input.files.length > 0))) {
+                        inputGroup.classList.remove('invalid');
+                    }
+                });
+            });
+
+            // --- FAB Contact Admin ---
+            contactAdminFab.addEventListener('click', () => {
+                const adminEmail = "your.admin.email@example.com";
+                const subject = encodeURIComponent("ফ্রি ফায়ার টুর্নামেন্ট নিবন্ধন সংক্রান্ত সহায়তা");
+                const body = encodeURIComponent("প্রিয় অ্যাডমিন,\n\nআমি ফ্রি ফায়ার টুর্নামেন্টের নিবন্ধন পৃষ্ঠা থেকে আপনার সাথে যোগাযোগ করছি। আমার সমস্যাটি হলো:\n\n[আপনার সমস্যা এখানে লিখুন]\n\nধন্যবাদ,\n[আপনার নাম]");
+                window.location.href = `mailto:${adminEmail}?subject=${subject}&body=${body}`;
+            });
+
+        });
+    </script>
+</body>
+</html>
